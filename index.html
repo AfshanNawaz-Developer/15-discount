@@ -1,0 +1,93 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15% Discount Calculator</title>
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      background: linear-gradient(135deg, #172946, #f8f9fd);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      width: 100%;
+      margin-top: 15px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .result-box p {
+      margin: 5px 0;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>15% Discount Calculator</h2>
+
+    <button id="btnCalc">Enter Price & Calculate</button>
+
+    <div class="result-box" id="resultBox">
+      <p>Original Price: <span id="op"></span></p>
+      <p>Discount (15%): <span id="da"></span></p>
+      <p>Final Price: <span id="fp"></span></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btnCalc").onclick = () => {
+      let originalPrice = prompt("Enter the original price of the product:");
+      let discountAmount = originalPrice * 15 / 100;
+      let finalPrice = originalPrice - discountAmount;
+
+      document.getElementById("op").innerText = originalPrice + " PKR";
+      document.getElementById("da").innerText = discountAmount.toFixed(2) + " PKR";
+      document.getElementById("fp").innerText = finalPrice.toFixed(2) + " PKR";
+
+      document.getElementById("resultBox").style.display = "block";
+    };
+  </script>
+
+</body>
+</html>
+
